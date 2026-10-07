@@ -2,7 +2,7 @@ import { photos } from "./photos";
 
 export const PHONE = "+36 70 340 0962";
 export const PHONE_HREF = "tel:+36703400962";
-export const EMAIL = "mentes@tanacs-automento.hu";
+export const EMAIL = "t.roland951124@gmail.com";
 
 export const navLinks = [
   { href: "#services", label: "Szolgáltatások" },

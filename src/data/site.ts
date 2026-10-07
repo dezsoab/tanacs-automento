@@ -14,7 +14,7 @@ export const navLinks = [
 
 export const services = [
   {
-    title: "Baleseti Vontatás",
+    title: "Baleseti Autómentés",
     desc: "0–24 platformos és kerékemeléses vontatás minden járműtípushoz. Gyorsan érünk oda.",
     img: photos.havasEjszakaiMentes,
     alt: "Éjszakai mentés havas úton, sérült autó a vontatón",
@@ -44,10 +44,10 @@ export const services = [
     alt: "Autó szállítása éjszaka",
   },
   {
-    title: "Darus Mentés",
+    title: "Darus Autómentés",
     desc: "Sárban, hóban vagy árokba csúszott? Visszahúzzuk a biztonságos útra.",
     img: photos.darusMentesArokbol,
-    alt: "Darus mentés: összetört autó kiemelése az árokból",
+    alt: "Darus autómentés: összetört autó kiemelése az árokból",
   },
 ];
 

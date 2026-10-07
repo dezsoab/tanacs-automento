@@ -24,7 +24,7 @@ export const photoCaptions: Record<string, string> = {
   "01-ejszakai-automentes.jpg":
     "Éjszakai autómentés: megrakott platós vontató bekapcsolt figyelmeztető fényekkel",
   "02-darus-mentes-arokbol.jpg":
-    "Darus mentés: összetört autó kiemelése az útszéli árokból",
+    "Darus autómentés: összetört autó kiemelése az útszéli árokból",
   "03-darus-vontato-serult-bmw.jpg": "Sérült fekete BMW darus platós vontatón",
   "04-havas-ejszakai-mentes.jpg":
     "Éjszakai mentés havas úton, a sérült autó már a platón",

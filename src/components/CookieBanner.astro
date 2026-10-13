@@ -1,0 +1,153 @@
+---
+// Cookie consent bar for Google Consent Mode v2.
+// The consent defaults + restoring a saved choice run inline in Layout.astro <head>;
+// this component asks on the first visit (or after 12 months) and pushes updates.
+const button =
+  "flex-1 sm:flex-none border border-white/25 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm py-2 px-3 sm:px-4 rounded transition-colors focus-visible:outline-2 focus-visible:outline-brand-500";
+const toggle =
+  "relative shrink-0 mt-0.5 w-10 h-6 rounded-full bg-white/20 transition-colors peer-checked:bg-brand-500 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 after:absolute after:top-1 after:left-1 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4";
+---
+
+<section
+  id="cookie-banner"
+  aria-label="Süti beállítások"
+  hidden
+  class="fixed inset-x-0 bottom-0 z-60 bg-[#1a1a1a]/98 backdrop-blur border-t border-white/15 shadow-[0_-8px_24px_rgba(0,0,0,0.4)]"
+>
+  <div class="max-w-7xl mx-auto px-5 py-3 lg:py-4">
+    <div class="flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-8">
+      <p class="text-white/75 text-sm leading-snug lg:flex-1">
+        Statisztikai és marketing sütiket csak az Ön hozzájárulásával használunk.{" "}
+        <a href="/adatkezelesi-tajekoztato" class="text-brand-500 underline underline-offset-2 hover:text-brand-400"
+          >Adatkezelési tájékoztató</a
+        >
+      </p>
+      <div class="flex gap-2">
+        <button type="button" data-consent="accept" class={button}>Elfogadom mindet</button>
+        <button type="button" data-consent="reject" class={button}>Elutasítom</button>
+        <button
+          type="button"
+          data-consent="settings"
+          aria-expanded="false"
+          aria-controls="cookie-settings"
+          class={button}
+        >
+          Beállítások
+        </button>
+      </div>
+    </div>
+
+    <div id="cookie-settings" hidden class="mt-4 pt-4 border-t border-white/10">
+      <div class="grid sm:grid-cols-2 gap-4 mb-4">
+        <label class="flex items-start gap-3 cursor-pointer">
+          <input type="checkbox" id="consent-stats" class="peer sr-only" />
+          <span class={toggle} aria-hidden="true"></span>
+          <span class="text-sm">
+            <span class="block font-semibold text-white">Statisztika</span>
+            <span class="text-white/55">Névtelen látogatottsági adatok (Google Analytics).</span>
+          </span>
+        </label>
+        <label class="flex items-start gap-3 cursor-pointer">
+          <input type="checkbox" id="consent-ads" class="peer sr-only" />
+          <span class={toggle} aria-hidden="true"></span>
+          <span class="text-sm">
+            <span class="block font-semibold text-white">Marketing</span>
+            <span class="text-white/55">Hirdetéseink hatékonyságának mérése (Google Ads).</span>
+          </span>
+        </label>
+      </div>
+      <button type="button" data-consent="save" class={button}>Beállítások mentése</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  declare global {
+    interface Window {
+      dataLayer: unknown[];
+      gtag: (...args: unknown[]) => void;
+    }
+  }
+
+  type Consent = { stats: boolean; ads: boolean; date: number };
+
+  const KEY = "consent_v1";
+  const MAX_AGE = 31536000000; // 12 months, same as the inline restore in Layout.astro
+
+  const banner = document.getElementById("cookie-banner")!;
+  const settings = document.getElementById("cookie-settings")!;
+  const settingsBtn = banner.querySelector<HTMLButtonElement>('[data-consent="settings"]')!;
+  const stats = document.getElementById("consent-stats") as HTMLInputElement;
+  const ads = document.getElementById("consent-ads") as HTMLInputElement;
+
+  const readConsent = (): Consent | null => {
+    try {
+      const c = JSON.parse(localStorage.getItem(KEY) ?? "null") as Consent | null;
+      return c && Date.now() - c.date < MAX_AGE ? c : null;
+    } catch {
+      return null;
+    }
+  };
+
+  // Keep the bar from permanently covering the bottom of the page (incl. call buttons)
+  const pad = new ResizeObserver(() => {
+    document.body.style.paddingBottom = banner.hidden ? "" : `${banner.offsetHeight}px`;
+  });
+
+  const setSettingsOpen = (open: boolean) => {
+    settings.hidden = !open;
+    settingsBtn.setAttribute("aria-expanded", String(open));
+  };
+
+  const open = (withSettings = false) => {
+    const saved = readConsent();
+    stats.checked = saved?.stats ?? false;
+    ads.checked = saved?.ads ?? false;
+    setSettingsOpen(withSettings);
+    banner.hidden = false;
+    pad.observe(banner);
+  };
+
+  const close = () => {
+    banner.hidden = true;
+    pad.disconnect();
+    document.body.style.paddingBottom = "";
+  };
+
+  const save = (consent: { stats: boolean; ads: boolean }) => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...consent, date: Date.now() }));
+    } catch {
+      // Storage blocked (e.g. private mode): the choice still applies for this page view
+    }
+    window.gtag?.("consent", "update", {
+      analytics_storage: consent.stats ? "granted" : "denied",
+      ad_storage: consent.ads ? "granted" : "denied",
+      ad_user_data: consent.ads ? "granted" : "denied",
+      ad_personalization: consent.ads ? "granted" : "denied",
+    });
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "consent_update" });
+    close();
+  };
+
+  banner.addEventListener("click", (e) => {
+    const action = (e.target as HTMLElement).closest<HTMLElement>("[data-consent]")?.dataset.consent;
+    if (action === "accept") save({ stats: true, ads: true });
+    else if (action === "reject") save({ stats: false, ads: false });
+    else if (action === "save") save({ stats: stats.checked, ads: ads.checked });
+    else if (action === "settings")
+      setSettingsOpen(settingsBtn.getAttribute("aria-expanded") !== "true");
+  });
+
+  // "Süti beállítások" links (footer) reopen the bar so the choice can be changed anytime
+  document.querySelectorAll("[data-cookie-settings]").forEach((el) =>
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      open(true);
+      banner.querySelector("button")?.focus();
+    }),
+  );
+
+  if (!readConsent()) open();
+</script>

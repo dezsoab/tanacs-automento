@@ -5,11 +5,11 @@ export const PHONE_HREF = "tel:+36703400962";
 export const EMAIL = "t.roland951124@gmail.com";
 
 export const navLinks = [
-  { href: "#services", label: "Szolgáltatások" },
-  { href: "#pricing", label: "Árak" },
-  { href: "#gallery", label: "Galéria" },
-  { href: "#about", label: "Rólunk" },
-  { href: "#testimonials", label: "Vélemények" },
+  { href: "/#services", label: "Szolgáltatások" },
+  { href: "/#pricing", label: "Árak" },
+  { href: "/#gallery", label: "Galéria" },
+  { href: "/#about", label: "Rólunk" },
+  { href: "/#testimonials", label: "Vélemények" },
 ];
 
 export const services = [

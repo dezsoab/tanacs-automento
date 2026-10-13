@@ -9,6 +9,7 @@ import "@fontsource/work-sans/600.css";
 import "../styles/global.css";
 import { getImage } from "astro:assets";
 import { photos } from "../data/photos";
+import CookieBanner from "../components/CookieBanner.astro";
 
 interface Props {
   title: string;
@@ -17,6 +18,8 @@ interface Props {
   schema?: object[];
 }
 const { title, description, schema = [] } = Astro.props;
+
+const GTM_ID = "GTM-MKVT7WXZ";
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // 1200×630 is the preview size Facebook, Messenger, Viber etc. use for shared links
@@ -35,6 +38,48 @@ const ogImageUrl = new URL(ogImage.src, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- 1) Consent Mode v2 defaults - must run before GTM. Restores a saved choice (max. 12 months). -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        wait_for_update: 500,
+      });
+      gtag("set", "ads_data_redaction", true);
+      gtag("set", "url_passthrough", true);
+      try {
+        var c = JSON.parse(localStorage.getItem("consent_v1"));
+        if (c && Date.now() - c.date < 31536000000)
+          gtag("consent", "update", {
+            analytics_storage: c.stats ? "granted" : "denied",
+            ad_storage: c.ads ? "granted" : "denied",
+            ad_user_data: c.ads ? "granted" : "denied",
+            ad_personalization: c.ads ? "granted" : "denied",
+          });
+      } catch (e) {}
+    </script>
+
+    <!-- 2) Google Tag Manager (GA4 and Google Ads are configured inside GTM, not here) -->
+    <script is:inline>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-MKVT7WXZ");
+    </script>
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -58,6 +103,15 @@ const ogImageUrl = new URL(ogImage.src, Astro.site);
     {schema.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body class="bg-[#0f0f0f] text-white min-h-screen">
+    <noscript
+      ><iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"></iframe
+      ></noscript
+    >
     <slot />
+    <CookieBanner />
   </body>
 </html>

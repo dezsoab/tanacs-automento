@@ -1,0 +1,125 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { EMAIL, PHONE, PHONE_HREF } from "../data/site";
+
+const title = "Adatkezelési tájékoztató – Royal Autómentő";
+const description =
+  "A Royal Autómentő adatkezelési tájékoztatója: milyen személyes adatokat kezelünk, milyen sütiket használunk, és hogyan módosíthatja vagy vonhatja vissza a hozzájárulását.";
+const updated = "2026. október 13.";
+---
+
+<Layout title={title} description={description}>
+  <Header />
+  <main class="bg-[#111] py-20 px-5">
+    <article
+      class="max-w-3xl mx-auto text-white/75 leading-relaxed [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:text-white [&_h2]:mt-12 [&_h2]:mb-4 [&_h3]:font-bold [&_h3]:text-white [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ul]:space-y-1 [&_a]:text-brand-500 [&_a]:underline [&_a]:underline-offset-2"
+    >
+      <p class="text-brand-500! text-xs font-bold tracking-widest uppercase mb-3!">Adatvédelem</p>
+      <h1 class="font-display font-black text-4xl md:text-5xl text-white mb-4">Adatkezelési tájékoztató</h1>
+      <p class="text-white/45 text-sm">Hatályos: {updated}</p>
+
+      <h2>1. Az adatkezelő</h2>
+      <ul>
+        <li>Név: Royal Autómentő</li>
+        <li>E-mail: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+        <li>Telefon: <a href={PHONE_HREF}>{PHONE}</a></li>
+        <li>Weboldal: <a href="/">royalautomentes.hu</a></li>
+      </ul>
+
+      <h2>2. Telefonos megkeresés és a mentés teljesítése</h2>
+      <p>
+        Ha autómentést vagy vontatást kér tőlünk, a hívás során megadott adatokat (név, telefonszám, a
+        jármű helyszíne, a jármű típusa és rendszáma, a szállítás célállomása) a szolgáltatás
+        teljesítéséhez használjuk.
+      </p>
+      <ul>
+        <li>Jogalap: szerződés teljesítése (GDPR 6. cikk (1) b) pont).</li>
+        <li>
+          Megőrzés: a szolgáltatás teljesítéséhez, valamint a jogszabályi (például számviteli)
+          kötelezettségeink teljesítéséhez szükséges ideig.
+        </li>
+      </ul>
+
+      <h2>3. E-mailes kapcsolatfelvétel</h2>
+      <p>
+        Ha e-mailben keres minket, a levélben megadott adatokat kizárólag a megkeresés megválaszolására
+        használjuk.
+      </p>
+      <ul>
+        <li>Jogalap: az Ön kérésére történő kapcsolatfelvétel (GDPR 6. cikk (1) b) pont).</li>
+        <li>Megőrzés: az ügy lezárásáig.</li>
+      </ul>
+
+      <h2>4. Sütik és hasonló technológiák</h2>
+      <p>
+        A weboldal a Google Tag Manager szolgáltatást használja a mérőkódok kezelésére, a Google
+        Consent Mode v2 beállításaival. Statisztikai és marketing sütik csak az Ön kifejezett
+        hozzájárulása után kerülnek az eszközére. Hozzájárulás nélkül ezek a funkciók nem tárolnak
+        sütit.
+      </p>
+
+      <h3>Szükséges adat</h3>
+      <p>
+        A böngészője helyi tárhelyén (localStorage) elmentjük a süti-beállításokkal kapcsolatos
+        döntését (<code>consent_v1</code>), hogy ne kelljen minden látogatáskor újra válaszolnia. A döntést
+        12 hónapig őrizzük meg, utána újra rákérdezünk.
+      </p>
+
+      <h3>Statisztika (Google Analytics 4)</h3>
+      <p>
+        Az Ön hozzájárulása esetén a Google Analytics segítségével mérjük, hányan és hogyan használják
+        a weboldalt (például megtekintett oldalak, eszköz típusa, hozzávetőleges földrajzi hely). Ezek
+        az adatok nem alkalmasak az Ön közvetlen azonosítására. Szolgáltató: Google Ireland Limited.
+      </p>
+
+      <h3>Marketing (Google Ads)</h3>
+      <p>
+        Az Ön hozzájárulása esetén mérjük, hogy hirdetéseink hatására hányan keresik fel a weboldalt
+        vagy hívnak fel minket. Szolgáltató: Google Ireland Limited.
+      </p>
+
+      <ul>
+        <li>Jogalap: az Ön hozzájárulása (GDPR 6. cikk (1) a) pont).</li>
+        <li>
+          A Google az adatokat az Európai Unión kívülre, az Amerikai Egyesült Államokba is továbbíthatja;
+          a Google részt vesz az EU–USA adatvédelmi keretrendszerben. Részletek:
+          <a href="https://policies.google.com/privacy?hl=hu" rel="noopener" target="_blank"
+            >a Google adatvédelmi irányelvei</a
+          >.
+        </li>
+      </ul>
+
+      <h3>A hozzájárulás módosítása vagy visszavonása</h3>
+      <p>
+        A hozzájárulását bármikor, indoklás nélkül módosíthatja vagy visszavonhatja az oldal alján
+        található <button type="button" data-cookie-settings class="text-brand-500 underline underline-offset-2 cursor-pointer">Süti beállítások</button> linkre
+        kattintva. A visszavonás nem érinti a korábbi adatkezelés jogszerűségét.
+      </p>
+
+      <h2>5. Az Ön jogai</h2>
+      <p>Az adatkezeléssel kapcsolatban Ön jogosult:</p>
+      <ul>
+        <li>tájékoztatást kérni és hozzáférni a személyes adataihoz,</li>
+        <li>kérni az adatai helyesbítését vagy törlését,</li>
+        <li>kérni az adatkezelés korlátozását,</li>
+        <li>tiltakozni az adatkezelés ellen,</li>
+        <li>kérni az adatai hordozhatóságát,</li>
+        <li>a hozzájárulását bármikor visszavonni.</li>
+      </ul>
+      <p>
+        Kérését a fenti elérhetőségeinken jelezheti; legkésőbb egy hónapon belül válaszolunk.
+      </p>
+
+      <h2>6. Jogorvoslat</h2>
+      <p>
+        Ha úgy érzi, hogy adatkezelésünk sérti a jogait, panaszt tehet a Nemzeti Adatvédelmi és
+        Információszabadság Hatóságnál (NAIH, 1055 Budapest, Falk Miksa utca 9–11.,
+        <a href="https://naih.hu" rel="noopener" target="_blank">naih.hu</a>), vagy bírósághoz fordulhat.
+        Kérjük, panasz előtt keressen meg minket, hogy közvetlenül orvosolhassuk a problémát.
+      </p>
+    </article>
+  </main>
+  <Footer />
+</Layout>

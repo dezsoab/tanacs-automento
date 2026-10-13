@@ -1,0 +1,17 @@
+# Cloudflare response headers (https://developers.cloudflare.com/pages/configuration/headers/)
+
+# Declare the charset in the HTTP header too, not only in <meta charset>
+/
+  Content-Type: text/html; charset=utf-8
+/*/
+  Content-Type: text/html; charset=utf-8
+/404.html
+  Content-Type: text/html; charset=utf-8
+
+# Icons keep the same file name across deploys, so cache them for a day only
+/favicon.ico
+  Cache-Control: public, max-age=86400
+/favicon.svg
+  Cache-Control: public, max-age=86400
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400

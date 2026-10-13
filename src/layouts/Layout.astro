@@ -16,8 +16,10 @@ interface Props {
   description: string;
   /** Structured data (JSON-LD) objects for search engines */
   schema?: object[];
+  /** Keep the page out of search results (e.g. 404) */
+  noindex?: boolean;
 }
-const { title, description, schema = [] } = Astro.props;
+const { title, description, schema = [], noindex = false } = Astro.props;
 
 const GTM_ID = "GTM-MKVT7WXZ";
 
@@ -82,7 +84,8 @@ const ogImageUrl = new URL(ogImage.src, Astro.site);
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

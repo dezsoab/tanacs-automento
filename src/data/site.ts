@@ -104,3 +104,30 @@ export const priceFactors = [
     desc: "Honnan hová kell szállítanunk a járművet.",
   },
 ];
+
+export const faqs = [
+  {
+    q: "Mennyi idő alatt érnek ki a helyszínre?",
+    a: "Átlagosan 28 percen belül a helyszínen vagyunk. A pontos érkezési időt a hívás során mondjuk meg, amikor már tudjuk, hol tartózkodik és milyen a forgalom.",
+  },
+  {
+    q: "Mennyibe kerül az autómentés?",
+    a: "Az ár az autó típusától, az autó állapotától, a helyszíntől és a szállítási távolságtól függ. Telefonon, a részletek megbeszélése után pontos árat mondunk, így a mentés előtt tudja, mire számíthat.",
+  },
+  {
+    q: "Milyen járműveket tudnak szállítani?",
+    a: "Személyautókat, kombikat, egyterűeket és kisteherautókat egyaránt szállítunk platós vontatóval. Balesetes, nem guruló vagy árokba csúszott járművek mentését is vállaljuk.",
+  },
+  {
+    q: "Hová viszik az autómat?",
+    a: "Oda, ahová Ön szeretné: szervizbe, márkakereskedésbe, telephelyre vagy akár a lakcímére. Az úti célt a hívás során egyeztetjük, és a járművet biztonságosan rögzítve szállítjuk.",
+  },
+  {
+    q: "Mit tegyek, amíg az autómentőre várok?",
+    a: "Kapcsolja be a vészvillogót, és ha biztonságosan megteheti, helyezze ki az elakadásjelző háromszöget. Lakott területen kívül vegye fel a láthatósági mellényt. Autópályán ne maradjon a járműben: álljon a szalagkorlát mögé, és ott várja meg az autómentőt.",
+  },
+  {
+    q: "Éjszaka, hétvégén és ünnepnapon is hívhatom Önöket?",
+    a: "Igen. A nap 24 órájában, a hét minden napján, ünnepnapokon is fogadjuk a hívásokat, és mindig élő ember veszi fel a telefont, nem automata.",
+  },
+];

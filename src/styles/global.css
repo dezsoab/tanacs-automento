@@ -3,8 +3,11 @@
 @theme {
   --font-display: "Roboto Slab", serif;
   --font-body: "Work Sans", sans-serif;
-  --color-amber: #f59e0b;
-  --color-amber-hot: #f97316;
+  /* Brand accent (yellow). Change these to recolor the whole site. */
+  --color-brand-200: #fef08a;
+  --color-brand-400: #fde047;
+  --color-brand-500: #facc15;
+  --color-brand-600: #eab308;
   --color-charcoal: #0f0f0f;
   --color-dark: #1a1a1a;
   --color-mid: #2a2a2a;
@@ -25,13 +28,13 @@ h4 {
 
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.6);
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.6);
   }
   70% {
-    box-shadow: 0 0 0 20px rgba(249, 115, 22, 0);
+    box-shadow: 0 0 0 20px rgba(250, 204, 21, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0);
   }
 }
 .pulse-cta {
@@ -58,7 +61,7 @@ h4 {
   background: #0f0f0f;
 }
 ::-webkit-scrollbar-thumb {
-  background: #f97316;
+  background: var(--color-brand-500);
   border-radius: 3px;
 }
 

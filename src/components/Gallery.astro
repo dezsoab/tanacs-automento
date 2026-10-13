@@ -41,7 +41,7 @@ const photos = await Promise.all(
             data-full={p.full}
             data-alt={p.alt}
             class:list={[
-              "group relative block w-full mb-3 break-inside-avoid rounded-lg overflow-hidden bg-[#2a2a2a] cursor-zoom-in focus-visible:outline-2 focus-visible:outline-orange-500",
+              "group relative block w-full mb-3 break-inside-avoid rounded-lg overflow-hidden bg-[#2a2a2a] cursor-zoom-in focus-visible:outline-2 focus-visible:outline-brand-500",
               { "hidden gallery-extra": i >= INITIAL_COUNT },
             ]}
           >
@@ -80,7 +80,9 @@ const photos = await Promise.all(
       >
         <img
           id="lightbox-img"
-          alt=""
+          src={photos[0]?.full}
+          alt={photos[0]?.alt ?? DEFAULT_PHOTO_ALT}
+          loading="lazy"
           class="max-w-full max-h-full object-contain rounded"
         />
         <button

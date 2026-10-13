@@ -8,7 +8,7 @@ import { photos } from "../data/photos";
   <div class="absolute inset-0 bg-[#00000016]">
     <Image
       src={photos.platosSzallitas}
-      alt="Éjszakai autómentés: megrakott platós vontató bekapcsolt figyelmeztető fényekkel"
+      alt="Platós vontató személyautóval napsütésben"
       widths={[800, 1400, 2000]}
       sizes="100vw"
       loading="eager"
@@ -26,9 +26,9 @@ import { photos } from "../data/photos";
   >
     <div>
       <div
-        class="inline-flex items-center gap-2 bg-orange-600/20 border border-orange-500/40 text-orange-400 text-xs font-bold tracking-widest uppercase px-3 py-1.5 rounded mb-6"
+        class="inline-flex items-center gap-2 bg-brand-500/15 border border-brand-500/40 text-brand-400 text-xs font-bold tracking-widest uppercase px-3 py-1.5 rounded mb-6"
       >
-        <span class="beacon inline-block w-1.5 h-1.5 rounded-full bg-orange-400"
+        <span class="beacon inline-block w-1.5 h-1.5 rounded-full bg-brand-400"
         ></span>
         Napi 24 órában, heti 7 napon elérhető
       </div>
@@ -36,20 +36,20 @@ import { photos } from "../data/photos";
       <h1
         class="font-display text-5xl md:text-6xl lg:text-7xl font-black leading-[1.0] mb-6 text-white"
       >
-        Bajban van?<br />
-        <span class="text-orange-500">Már úton</span><br />
-        vagyunk.
+        Bajba került?<br />
+        <span class="text-brand-500">Hívjon és már indulunk is!</span><br />
       </h1>
 
       <p class="text-white/70 text-lg leading-relaxed mb-10 max-w-md">
-        Gyors, megbízható autómentés és vontatás az egész térségben. Azonnal
-        felvesszük a telefont – nincs gép, nincs várakozás.
+        Bajba került az úton? Gyors, megbízható autómentés és vontatás az egész
+        térségben. Azonnal felvesszük a telefont – nincs gép, nincs várakozás.
+        Hívjon, és már indulunk is a helyszínre.
       </p>
 
       <div class="flex flex-col sm:flex-row gap-4">
         <a
           href={PHONE_HREF}
-          class="pulse-cta flex items-center justify-center gap-3 bg-orange-600 hover:bg-orange-500 text-white font-display font-bold text-xl py-5 px-8 rounded transition-colors"
+          class="pulse-cta flex items-center justify-center gap-3 bg-brand-500 hover:bg-brand-400 text-[#0f0f0f] font-display font-bold text-xl py-5 px-8 rounded transition-colors"
         >
           <span class="text-2xl">📞</span>
           <div class="text-left">
@@ -70,7 +70,7 @@ import { photos } from "../data/photos";
       </div>
 
       <p class="mt-5 text-white/40 text-xs tracking-wide">
-        Átlagos kiérkezési idő: <span class="text-orange-400 font-bold"
+        Átlagos kiérkezési idő: <span class="text-brand-400 font-bold"
           >28 perc</span
         > vagy kevesebb
       </p>
@@ -80,7 +80,7 @@ import { photos } from "../data/photos";
       {
         stats.map((s) => (
           <div class="bg-white/5 border border-white/10 rounded-lg p-6">
-            <div class="font-display font-black text-4xl text-orange-500 mb-1">
+            <div class="font-display font-black text-4xl text-brand-500 mb-1">
               {s.value}
             </div>
             <div class="text-white/60 text-sm">{s.label}</div>

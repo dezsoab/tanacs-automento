@@ -2,8 +2,13 @@
 // Cookie consent bar for Google Consent Mode v2.
 // The consent defaults + restoring a saved choice run inline in Layout.astro <head>;
 // this component asks on the first visit (or after 12 months) and pushes updates.
-const button =
-  "flex-1 sm:flex-none border border-white/25 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm py-2 px-3 sm:px-4 rounded transition-colors focus-visible:outline-2 focus-visible:outline-brand-500";
+// Accept and reject share size and weight; only the fill differs (reject stays one click away).
+const base =
+  "whitespace-nowrap sm:min-w-44 border-2 font-semibold text-sm py-2 px-3 sm:px-4 rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
+const primary = `${base} border-brand-500 bg-brand-500 hover:bg-brand-400 hover:border-brand-400 text-[#0f0f0f]`;
+const outline = `${base} border-white/40 bg-transparent hover:border-white/70 hover:bg-white/5 text-white`;
+const link =
+  "col-span-2 justify-self-center shrink-0 text-sm text-white/70 underline underline-offset-2 hover:text-white px-1 rounded focus-visible:outline-2 focus-visible:outline-brand-500";
 const toggle =
   "relative shrink-0 mt-0.5 w-10 h-6 rounded-full bg-white/20 transition-colors peer-checked:bg-brand-500 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 after:absolute after:top-1 after:left-1 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4";
 ---
@@ -22,15 +27,15 @@ const toggle =
           >Adatkezelési tájékoztató</a
         >
       </p>
-      <div class="flex gap-2">
-        <button type="button" data-consent="accept" class={button}>Elfogadom mindet</button>
-        <button type="button" data-consent="reject" class={button}>Elutasítom</button>
+      <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
+        <button type="button" data-consent="accept" class={primary}>Elfogadom mindet</button>
+        <button type="button" data-consent="reject" class={outline}>Elutasítom</button>
         <button
           type="button"
           data-consent="settings"
           aria-expanded="false"
           aria-controls="cookie-settings"
-          class={button}
+          class={link}
         >
           Beállítások
         </button>
@@ -56,7 +61,7 @@ const toggle =
           </span>
         </label>
       </div>
-      <button type="button" data-consent="save" class={button}>Beállítások mentése</button>
+      <button type="button" data-consent="save" class={outline}>Beállítások mentése</button>
     </div>
   </div>
 </section>

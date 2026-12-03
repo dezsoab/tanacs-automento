@@ -54,7 +54,6 @@ const ogImageUrl = new URL(ogImage.src, Astro.site);
         analytics_storage: "denied",
         wait_for_update: 500,
       });
-      gtag("set", "ads_data_redaction", true);
       gtag("set", "url_passthrough", true);
       try {
         var c = JSON.parse(localStorage.getItem("consent_v1"));
